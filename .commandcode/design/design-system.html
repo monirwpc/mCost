@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meridian Design System</title>
+<link rel="stylesheet" href="../../src/styles/tokens.css" />
+<link rel="stylesheet" href="../../src/styles/base.css" />
+<link rel="stylesheet" href="../../src/styles/app.css" />
+<style>
+/* CMD industrial documentation aesthetic — this file is the design-system
+   artifact only, never product UI. */
+:root { --bg: #000; --panel: #0a0a0b; --border: #222226; --label: #666; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: #fafafa; font-family: system-ui, -apple-system, sans-serif; padding: 48px 24px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.section { position: relative; border: 1px solid var(--border); background: var(--panel); padding: 32px; margin-bottom: 48px; }
+.section::before, .section::after,
+.section > .corner { position: absolute; width: 20px; height: 20px; border: 1px solid var(--border); background: #000; }
+.section::before { content: ""; top: -10px; left: -10px; }
+.section::after { content: ""; top: -10px; right: -10px; }
+.label { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; color: var(--label); margin-bottom: 24px; text-transform: uppercase; }
+h1 { font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
+.head-right { font-size: 12px; color: #444; text-align: right; }
+.grid { display: grid; gap: 8px; }
+.g-6 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.g-3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.swatch { border: 1px solid var(--border); height: 90px; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; font-family: ui-monospace, monospace; font-size: 10px; }
+.swatch span:first-child { opacity: .85; }
+.swatch span:last-child { opacity: .55; }
+.row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.type-sample { margin-bottom: 20px; }
+.type-sample .meta { font-size: 11px; color: var(--label); margin-bottom: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 32px; border-radius: 9999px; font-weight: 600; font-size: 16px; border: 1px solid transparent; }
+footer { text-align: center; font-family: ui-monospace, monospace; font-size: 11px; color: #444; padding-bottom: 24px; letter-spacing: .1em; }
+.vtoken { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
+.vtoken code { color: #9a9a9a; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="section">
+    <div class="row" style="align-items: flex-end;">
+      <div>
+        <div class="label" style="margin-bottom: 6px;">// Design System</div>
+        <h1>mCost</h1>
+      </div>
+      <div class="head-right">PRODUCT REGISTER&nbsp;&nbsp;·&nbsp;&nbsp;COMMANDCODE PREVIEW<br/>2026-12-24</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">// Color — Light Theme (real tokens)</div>
+    <div class="grid g-6" id="light-swatches">
+      <div class="swatch" style="background: var(--color-canvas); color: #000;"><span>Canvas</span><span data-token="--color-canvas"></span></div>
+      <div class="swatch" style="background: var(--color-surface); color: #000;"><span>Surface</span><span data-token="--color-surface"></span></div>
+      <div class="swatch" style="background: var(--color-surface-2); color: #000;"><span>Surface-2</span><span data-token="--color-surface-2"></span></div>
+      <div class="swatch" style="background: var(--color-border); color: #000;"><span>Border</span><span data-token="--color-border"></span></div>
+      <div class="swatch" style="background: var(--color-text); color: #fff;"><span>Text</span><span data-token="--color-text"></span></div>
+      <div class="swatch" style="background: var(--color-text-2); color: #fff;"><span>Text-2</span><span data-token="--color-text-2"></span></div>
+      <div class="swatch" style="background: var(--color-text-muted); color: #fff;"><span>Text muted</span><span data-token="--color-text-muted"></span></div>
+      <div class="swatch" style="background: var(--color-accent); color: var(--on-accent);"><span>Accent</span><span data-token="--color-accent"></span></div>
+      <div class="swatch" style="background: var(--color-accent-strong); color: var(--on-accent);"><span>Accent strong</span><span data-token="--color-accent-strong"></span></div>
+      <div class="swatch" style="background: var(--color-accent-soft); color: #000;"><span>Accent soft</span><span data-token="--color-accent-soft"></span></div>
+      <div class="swatch" style="background: var(--color-success); color: #fff;"><span>Success</span><span data-token="--color-success"></span></div>
+      <div class="swatch" style="background: var(--color-warning); color: #000;"><span>Warning</span><span data-token="--color-warning"></span></div>
+      <div class="swatch" style="background: var(--color-error); color: #fff;"><span>Error</span><span data-token="--color-error"></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">// Color — Dark Theme (authored, not inverted)</div>
+    <div class="grid g-6" id="dark-swatches">
+      <div class="swatch" style="background: var(--dark-canvas); color: #fff;"><span>Canvas</span><span data-token="--dark-canvas"></span></div>
+      <div class="swatch" style="background: var(--dark-surface); color: #fff;"><span>Surface</span><span data-token="--dark-surface"></span></div>
+      <div class="swatch" style="background: var(--dark-surface-2); color: #fff;"><span>Surface-2</span><span data-token="--dark-surface-2"></span></div>
+      <div class="swatch" style="background: var(--dark-border); color: #fff;"><span>Border</span><span data-token="--dark-border"></span></div>
+      <div class="swatch" style="background: var(--dark-text); color: #000;"><span>Text</span><span data-token="--dark-text"></span></div>
+      <div class="swatch" style="background: var(--dark-text-2); color: #000;"><span>Text-2</span><span data-token="--dark-text-2"></span></div>
+      <div class="swatch" style="background: var(--dark-text-muted); color: #000;"><span>Text muted</span><span data-token="--dark-text-muted"></span></div>
+      <div class="swatch" style="background: var(--dark-accent); color: var(--dark-on-accent);"><span>Accent</span><span data-token="--dark-accent"></span></div>
+      <div class="swatch" style="background: var(--dark-accent-soft); color: #fff;"><span>Accent soft</span><span data-token="--dark-accent-soft"></span></div>
+      <div class="swatch" style="background: var(--dark-warning); color: #000;"><span>Warning</span><span data-token="--dark-warning"></span></div>
+      <div class="swatch" style="background: var(--dark-error); color: #fff;"><span>Error</span><span data-token="--dark-error"></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">// Typography</div>
+    <div class="type-sample"><div class="meta">xl · 28px · 700</div><div style="font-size: 28px; font-weight: 700; letter-spacing: -.015em;">December 2026</div></div>
+    <div class="type-sample"><div class="meta">lg · 20px · 700</div><div style="font-size: 20px; font-weight: 700;">Monthly budget</div></div>
+    <div class="type-sample"><div class="meta">base · 16px · 400</div><div style="font-size: 16px;">Every expense you add shows up here, grouped by day.</div></div>
+    <div class="type-sample"><div class="meta">sm · 14px · 600</div><div style="font-size: 14px; font-weight: 600;">Where it went</div></div>
+    <div class="type-sample"><div class="meta">xs · 12px · 400 · tabular</div><div style="font-size: 12px; font-variant-numeric: tabular-nums;">৳12,500.00 remaining</div></div>
+    <div class="vtoken"><span>Family</span><code>"Noto Sans Bengali", "Hind Siliguri", system-ui, …</code></div>
+    <div class="vtoken"><span>Line heights</span><code>1.25 tight / 1.5 normal</code></div>
+  </div>
+
+  <div class="section">
+    <div class="label">// Buttons</div>
+    <div class="row">
+      <button class="btn" style="background: var(--color-accent); color: var(--on-accent);">Add expense</button>
+      <button class="btn" style="background: var(--dark-accent); color: var(--dark-on-accent);">Add expense (dark)</button>
+      <button class="btn" style="border: 1px solid var(--color-border-strong); color: var(--color-text); background: transparent;">Ghost</button>
+      <button class="btn" style="background: var(--color-surface-2); color: var(--color-text-muted); cursor: not-allowed;">Disabled</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">// Surfaces & Controls</div>
+    <div class="grid g-3">
+      <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; background: var(--color-surface); color: var(--color-text);">
+        <div style="font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;">This month</div>
+        <div style="font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums;">৳25,600</div>
+        <div style="font-size: 14px; color: var(--color-text-muted);">of ৳100,000 budget</div>
+        <div style="height: 8px; border-radius: 9999px; background: var(--color-surface-2); margin-top: 12px; overflow: hidden;"><div style="width: 26%; height: 100%; border-radius: 9999px; background: var(--color-success);"></div></div>
+        <div style="font-size: 14px; color: var(--color-success); margin-top: 8px;">৳74,400 left</div>
+      </div>
+      <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; background: var(--color-surface);">
+        <div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--color-text);">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: oklch(0.55 0.14 45);"></span>Food &amp; drinks
+          <span style="margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700;">৳850</span>
+        </div>
+        <div style="height: 4px; border-radius: 9999px; background: var(--color-surface-2); margin-top: 8px; overflow: hidden;"><div style="width: 100%; height: 100%; background: var(--color-accent); opacity: .85;"></div></div>
+        <div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--color-text);">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: oklch(0.45 0.09 285);"></span>Housing
+          <span style="margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700;">৳1,500</span>
+        </div>
+        <div style="height: 4px; border-radius: 9999px; background: var(--color-surface-2); margin-top: 8px; overflow: hidden;"><div style="width: 40%; height: 100%; background: var(--color-accent); opacity: .85;"></div></div>
+      </div>
+      <div style="border: 1px dashed var(--color-border-strong); border-radius: 8px; padding: 16px; text-align: center; color: var(--color-text-muted);">
+        <div style="font-size: 20px; font-weight: 700; color: var(--color-text); margin-bottom: 4px;">Nothing here yet</div>
+        <div style="font-size: 14px;">Start with your first expense.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>MCOST DESIGN SYSTEM · PRODUCT EDITION</footer>
+</div>
+<script>
+// Print real token values so the preview cannot drift from the stylesheet.
+document.querySelectorAll('[data-token]').forEach(el => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(el.dataset.token).trim()
+  el.textContent = v
+})
+</script>
+</body>
+</html>
