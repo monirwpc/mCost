@@ -8,7 +8,7 @@ interface Props {
   onAdd: (name: string, color: string) => void
   onRename: (id: CategoryId, name: string) => void
   onRecolor: (id: CategoryId, color: string) => void
-  onRemove: (id: CategoryId) => Category | null
+  onRemove: (id: CategoryId) => void
 }
 
 export function CategoryManager({ categories, onAdd, onRename, onRecolor, onRemove }: Props) {

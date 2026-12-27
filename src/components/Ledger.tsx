@@ -1,16 +1,17 @@
-import type { Expense } from '../types'
+import type { Category, Expense } from '../types'
 import { groupByDay } from '../lib/dates'
 import { formatCents } from '../lib/money'
 import { dayLabel } from '../lib/dates'
 import { ExpenseRow } from './ExpenseRow'
 
 interface Props {
+  categories: Category[]
   expenses: Expense[]
   onUpdate: (id: string, patch: Partial<Pick<Expense, 'amountCents' | 'categoryId' | 'note' | 'date'>>) => void
   onRemove: (id: string) => void
 }
 
-export function Ledger({ expenses, onUpdate, onRemove }: Props) {
+export function Ledger({ categories, expenses, onUpdate, onRemove }: Props) {
   const groups = groupByDay(expenses)
 
   if (groups.length === 0) return null
@@ -27,7 +28,7 @@ export function Ledger({ expenses, onUpdate, onRemove }: Props) {
             </div>
             <ul className="day-list">
               {items.map(e => (
-                <ExpenseRow key={e.id} expense={e} onUpdate={onUpdate} onRemove={onRemove} />
+                <ExpenseRow key={e.id} categories={categories} expense={e} onUpdate={onUpdate} onRemove={onRemove} />
               ))}
             </ul>
           </div>

@@ -1,24 +1,35 @@
-import type { CategoryId, MonthlyBudget, MonthKey } from '../types'
+import type { Category, CategoryId, MonthlyBudget, MonthKey } from '../types'
 import { formatCents } from '../lib/money'
 import { computeBudget } from '../store/budgets'
 import { CategoryBreakdown } from './CategoryBreakdown'
 import { BudgetEditor } from './BudgetEditor'
+import { CategoryManager } from './CategoryManager'
 import { Icon } from './Icon'
 
 interface Props {
+  categories: Category[]
   month: MonthKey
   spentByCategory: Array<{ categoryId: CategoryId; spentCents: number }>
   budget: MonthlyBudget | null
   onSetBudget: (month: MonthKey, amountCents: number | null) => void
   onSetCategoryCap: (month: MonthKey, categoryId: CategoryId, capCents: number | null) => void
+  onAddCategory: (name: string, color: string) => void
+  onRenameCategory: (id: CategoryId, name: string) => void
+  onRecolorCategory: (id: CategoryId, color: string) => void
+  onRemoveCategory: (id: CategoryId) => void
 }
 
 export function MonthSummaryPanel({
+  categories,
   month,
   spentByCategory,
   budget,
   onSetBudget,
   onSetCategoryCap,
+  onAddCategory,
+  onRenameCategory,
+  onRecolorCategory,
+  onRemoveCategory,
 }: Props) {
   const view = computeBudget(month, budget, spentByCategory)
 
@@ -54,13 +65,9 @@ export function MonthSummaryPanel({
               name={view.status === 'over' ? 'alert' : 'check'}
               size={14}
             />
-            {view.status === 'over' && (
+            {view.status === 'over' ? (
               <span>Over by {formatCents(-view.remainingCents)}</span>
-            )}
-            {view.status === 'warning' && (
-              <span>{formatCents(view.remainingCents)} left</span>
-            )}
-            {view.status === 'ok' && (
+            ) : (
               <span>{formatCents(view.remainingCents)} left</span>
             )}
           </div>
@@ -69,14 +76,23 @@ export function MonthSummaryPanel({
 
       <div className="breakdown">
         <div className="breakdown-title">Where it went</div>
-        <CategoryBreakdown spentByCategory={spentByCategory} />
+        <CategoryBreakdown categories={categories} spentByCategory={spentByCategory} />
       </div>
 
       <BudgetEditor
+        categories={categories}
         month={month}
         budget={budget}
         onSetBudget={onSetBudget}
         onSetCategoryCap={onSetCategoryCap}
+      />
+
+      <CategoryManager
+        categories={categories}
+        onAdd={onAddCategory}
+        onRename={onRenameCategory}
+        onRecolor={onRecolorCategory}
+        onRemove={onRemoveCategory}
       />
     </aside>
   )

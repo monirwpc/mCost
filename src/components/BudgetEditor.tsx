@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { ChangeEvent, KeyboardEvent } from 'react'
-import type { CategoryId, MonthlyBudget, MonthKey } from '../types'
-import { CATEGORIES } from '../lib/categories'
+import type { Category, CategoryId, MonthlyBudget, MonthKey } from '../types'
 import { parseAmountToCents } from '../lib/money'
 
 interface Props {
+  categories: Category[]
   month: MonthKey
   budget: MonthlyBudget | null
   onSetBudget: (month: MonthKey, amountCents: number | null) => void
@@ -14,7 +14,7 @@ interface Props {
 const toDisplay = (cents: number | null | undefined): string =>
   cents ? String(cents / 100) : ''
 
-export function BudgetEditor({ month, budget, onSetBudget, onSetCategoryCap }: Props) {
+export function BudgetEditor({ categories, month, budget, onSetBudget, onSetCategoryCap }: Props) {
   const current = budget?.month === month ? budget : null
   const external = current?.amountCents ?? null
 
@@ -51,9 +51,10 @@ export function BudgetEditor({ month, budget, onSetBudget, onSetCategoryCap }: P
 
       <details className="category-caps">
         <summary>Category limits</summary>
-        {CATEGORIES.map(c => (
+        {categories.map(c => (
           <CategoryCapRow
             key={c.id}
+            name={c.name}
             month={month}
             categoryId={c.id}
             capCents={current?.categoryCaps[c.id] ?? null}
@@ -78,11 +79,13 @@ export function BudgetEditor({ month, budget, onSetBudget, onSetCategoryCap }: P
 }
 
 function CategoryCapRow({
+  name,
   month,
   categoryId,
   capCents,
   onSetCategoryCap,
 }: {
+  name: string
   month: MonthKey
   categoryId: CategoryId
   capCents: number | null
@@ -100,10 +103,9 @@ function CategoryCapRow({
     onSetCategoryCap(month, categoryId, cents)
   }
 
-  const cat = CATEGORIES.find(c => c.id === categoryId)!
   return (
     <div className="field-row cap-row">
-      <label htmlFor={`cap-${categoryId}`}>{cat.name}</label>
+      <label htmlFor={`cap-${categoryId}`}>{name}</label>
       <input
         id={`cap-${categoryId}`}
         type="text"

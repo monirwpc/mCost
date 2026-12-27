@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Category, MonthKey } from './types'
+import type { MonthKey } from './types'
 import { monthKey, monthLabel, shiftMonth, isSameMonth } from './lib/dates'
 import { useExpenses } from './hooks/useExpenses'
 import { useBudgets } from './hooks/useBudgets'
@@ -12,7 +12,6 @@ import { AddExpenseBar, type AddExpenseBarHandle } from './components/AddExpense
 import { Ledger } from './components/Ledger'
 import { EmptyState } from './components/EmptyState'
 import { MonthSummaryPanel } from './components/MonthSummaryPanel'
-import { CategoryManager } from './components/CategoryManager'
 import { CostMark } from './components/Brand'
 import { ThemeToggle } from './components/ThemeToggle'
 import { ToastRegion } from './components/Toast'
@@ -59,14 +58,18 @@ function App() {
   const handleCategoryRemove = useCallback((id: string) => {
     const cat = removeCategory(id)
     if (cat) {
-      // move that category's expenses to "Other" (reversible via category undo)
-      for (const e of expenses) {
-        if (e.categoryId === id) update(e.id, { categoryId: OTHER_CATEGORY_ID })
-      }
+      const affected = expenses.filter(e => e.categoryId === id).map(e => e.id)
+      for (const eid of affected) update(eid, { categoryId: OTHER_CATEGORY_ID })
       push({
         kind: 'info',
         text: `Deleted ${cat.name} and moved its expenses to Other`,
-        action: { label: 'Undo', run: () => restoreCategory(cat) },
+        action: {
+          label: 'Undo',
+          run: () => {
+            restoreCategory(cat)
+            for (const eid of affected) update(eid, { categoryId: id })
+          },
+        },
       })
     }
   }, [removeCategory, restoreCategory, push, expenses, update])
@@ -136,7 +139,7 @@ function App() {
         )}
 
         <main id="main">
-          <AddExpenseBar ref={addBarRef} onAdd={handleAdd} onError={handleError} />
+          <AddExpenseBar ref={addBarRef} categories={categories} onAdd={handleAdd} onError={handleError} />
 
           <div className="app-grid">
             <div className="work-column">
@@ -145,15 +148,20 @@ function App() {
               ) : monthExpenses.length === 0 ? (
                 <EmptyState hasAnyExpenses={hasAny} onFocusAdd={() => addBarRef.current?.focus()} />
               ) : (
-                <Ledger expenses={monthExpenses} onUpdate={update} onRemove={handleRemove} />
+                <Ledger categories={categories} expenses={monthExpenses} onUpdate={update} onRemove={handleRemove} />
               )}
             </div>
             <MonthSummaryPanel
+              categories={categories}
               month={viewMonth}
               spentByCategory={spentByCategory}
               budget={budget}
               onSetBudget={setBudget}
               onSetCategoryCap={setCategoryCap}
+              onAddCategory={addCategory}
+              onRenameCategory={renameCategory}
+              onRecolorCategory={recolorCategory}
+              onRemoveCategory={handleCategoryRemove}
             />
           </div>
         </main>
