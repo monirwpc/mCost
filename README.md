@@ -1,4 +1,5 @@
 # mCost
+Live URL: https://monirwpc.github.io/mCost/
 
 A daily expense tracker. Quick add, categories, day-grouped ledger, monthly budget with category caps, dark/light themes. Local-first: all data stays in this browser.
 
